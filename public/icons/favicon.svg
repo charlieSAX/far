@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#FAF9F6"/>
+  <!-- lighthouse beam mark -->
+  <g>
+    <polygon points="30,8 34,8 38,56 26,56" fill="#1A1916"/>
+    <rect x="24" y="56" width="16" height="3" fill="#1A1916"/>
+    <circle cx="32" cy="10" r="4.5" fill="#C03B1A"/>
+    <polygon points="36,7 58,2 58,12" fill="#C03B1A" opacity="0.45"/>
+    <polygon points="28,7 6,2 6,12" fill="#C03B1A" opacity="0.2"/>
+  </g>
+</svg>

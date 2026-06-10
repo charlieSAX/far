@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/*
+ * Far design tokens.
+ * Structured so the Paper System can be dropped in later:
+ * replace the values in :root and the @theme mapping holds.
+ */
+:root {
+  --paper: #faf9f6;        /* paper-white ground */
+  --paper-raised: #ffffff;
+  --paper-sunken: #f1efe9;
+  --ink: #1a1916;          /* near-black ink */
+  --ink-secondary: #5c594f;
+  --ink-faint: #8c887c;
+  --rule: #e3e0d7;         /* hairlines */
+  --signal: #c03b1a;       /* burnt orange-red — urgency only */
+  --signal-muted: #d98a6a; /* approaching */
+  --signal-wash: #f8e9e2;
+  --ok: #50584e;           /* calm/awarded accents stay inky */
+  --font-grotesque: 'Inter Variable', system-ui, -apple-system, sans-serif;
+}
+
+@theme {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-secondary);
+  --color-ink-3: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-signal-muted: var(--signal-muted);
+  --color-signal-wash: var(--signal-wash);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-grotesque);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-grotesque);
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    overscroll-behavior-y: none;
+  }
+
+  /* calm focus */
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* no tap highlight flash */
+  * { -webkit-tap-highlight-color: transparent; }
+
+  input, textarea, select, button { font: inherit; color: inherit; }
+
+  ::selection { background: var(--signal-wash); }
+}
+
+@layer utilities {
+  /* Tabular numerals for all dates and amounts */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  /* iOS safe areas */
+  .pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+}
